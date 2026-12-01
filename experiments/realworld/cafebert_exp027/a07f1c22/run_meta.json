@@ -1,0 +1,102 @@
+{
+  "model": "cafebert_exp027",
+  "model_version": "cafebert/lora/exp027@43e40f61",
+  "run_id": "a07f1c22",
+  "dataset": "shoppe_absa",
+  "data_path": "/content/drive/MyDrive/ABSA_2026_2027/data/raw/realworld/v0.1.0/shoppe_absa.csv",
+  "csv_sha256": "3248709c8b6e36ca28c66fbe10b9efb57761f70e79f3245d09671afe59996af0",
+  "aspects": [
+    "stayingpower",
+    "texture",
+    "smell",
+    "price",
+    "colour",
+    "shipping",
+    "packing"
+  ],
+  "task": {
+    "label_space": "binary",
+    "neutral_policy": "drop",
+    "not_mentioned": "separate"
+  },
+  "labels": {
+    "0": "not_mentioned",
+    "1": "positive",
+    "2": "negative"
+  },
+  "chunk": 16,
+  "include_probs": true,
+  "n_rows": 60,
+  "n_errors": 0,
+  "runtime_errors": [],
+  "config_dir": "/content/SentimentX/experiments/cafebert/lora/exp027",
+  "config_layers": [
+    [
+      "model",
+      "configs/models/cafebert.yaml"
+    ],
+    [
+      "repo",
+      "configs/experiments/repo.yaml"
+    ],
+    [
+      "task",
+      "configs/experiments/task.yaml"
+    ],
+    [
+      "evaluation",
+      "configs/experiments/evaluation.yaml"
+    ],
+    [
+      "training",
+      "configs/experiments/training.yaml"
+    ],
+    [
+      "tracking",
+      "configs/experiments/tracking.yaml"
+    ],
+    [
+      "experiment",
+      "experiments/cafebert/lora/exp027/config.yaml"
+    ]
+  ],
+  "config_sources": {
+    "approach": "model",
+    "checkpoint": "model",
+    "preprocess.max_length": "model",
+    "preprocess.segmenter": "model",
+    "inference.dtype": "model",
+    "data.dataset": "experiment",
+    "data.version": "experiment"
+  },
+  "runtime_spec": {
+    "checkpoint": "/content/drive/MyDrive/ABSA_2026_2027/experiments/cafebert/lora/exp027/results/43e40f61/model/best",
+    "base": "uitnlp/CafeBERT",
+    "base_revision": "af76fcf2a04096b2b54b348a3e4eb48253c93c5d",
+    "max_length": 256,
+    "segmenter": "none",
+    "dtype": "auto",
+    "local_files_only": false
+  },
+  "env": "colab",
+  "data_root": "/content/drive/MyDrive/ABSA_2026_2027/data",
+  "results_root": "/content/drive/MyDrive/ABSA_2026_2027/experiments",
+  "started_at": "2026-11-26T11:11:41+00:00",
+  "seconds": 66.792,
+  "finished_at": "2026-11-26T11:12:48+00:00",
+  "out_dir": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/cafebert_exp027/a07f1c22",
+  "files": {
+    "metrics.json": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/cafebert_exp027/a07f1c22/metrics.json",
+    "metrics.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/cafebert_exp027/a07f1c22/metrics.csv",
+    "mispredictions.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/cafebert_exp027/a07f1c22/mispredictions.csv",
+    "mispredictions_paper.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/cafebert_exp027/a07f1c22/mispredictions_paper.csv",
+    "predictions.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/cafebert_exp027/a07f1c22/predictions.csv"
+  },
+  "metrics": {
+    "accuracy_macro": 86.9,
+    "accuracy_micro": 86.9,
+    "accuracy_cells": 420,
+    "detection_f1_macro": 0.916,
+    "detection_f1_micro": 0.92
+  }
+}

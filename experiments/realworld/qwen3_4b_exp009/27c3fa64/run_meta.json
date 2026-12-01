@@ -1,0 +1,104 @@
+{
+  "model": "qwen3_4b_exp009",
+  "model_version": "qwen3-4b-instruct-2507/prompt-cot/exp009@7cf3331e",
+  "run_id": "27c3fa64",
+  "dataset": "shoppe_absa",
+  "data_path": "/content/drive/MyDrive/ABSA_2026_2027/data/raw/realworld/v0.1.0/shoppe_absa.csv",
+  "csv_sha256": "3248709c8b6e36ca28c66fbe10b9efb57761f70e79f3245d09671afe59996af0",
+  "aspects": [
+    "stayingpower",
+    "texture",
+    "smell",
+    "price",
+    "colour",
+    "shipping",
+    "packing"
+  ],
+  "task": {
+    "label_space": "binary",
+    "neutral_policy": "drop",
+    "not_mentioned": "separate"
+  },
+  "labels": {
+    "0": "not_mentioned",
+    "1": "positive",
+    "2": "negative"
+  },
+  "chunk": 1,
+  "include_probs": false,
+  "n_rows": 60,
+  "n_errors": 0,
+  "runtime_errors": [],
+  "config_dir": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009",
+  "config_layers": [
+    [
+      "model",
+      "configs/models/qwen3-4b-instruct-2507.yaml"
+    ],
+    [
+      "repo",
+      "configs/experiments/repo.yaml"
+    ],
+    [
+      "task",
+      "configs/experiments/task.yaml"
+    ],
+    [
+      "evaluation",
+      "configs/experiments/evaluation.yaml"
+    ],
+    [
+      "training",
+      "configs/experiments/training.yaml"
+    ],
+    [
+      "tracking",
+      "configs/experiments/tracking.yaml"
+    ],
+    [
+      "experiment",
+      "experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/config.yaml"
+    ]
+  ],
+  "config_sources": {
+    "approach": "model",
+    "checkpoint": "model",
+    "preprocess.max_length": "model",
+    "inference.dtype": "experiment",
+    "inference.quantization": "model",
+    "data.dataset": "experiment",
+    "data.version": "experiment"
+  },
+  "runtime_spec": {
+    "max_length": 2304,
+    "dtype": "float16",
+    "model_dir": "/content/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantization": "4bit",
+    "max_new_tokens": 400,
+    "prompt": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/../../../../configs/prompts/absa_cot_1shot_v1.txt",
+    "examples": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/../../../../configs/prompts/examples/absa_cot_1shot_v1.txt",
+    "system": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/../../../../configs/prompts/system/absa_cot.txt",
+    "local_files_only": true
+  },
+  "env": "colab",
+  "data_root": "/content/drive/MyDrive/ABSA_2026_2027/data",
+  "results_root": "/content/drive/MyDrive/ABSA_2026_2027/experiments",
+  "started_at": "2026-11-26T09:50:00+00:00",
+  "seconds": 1263.742,
+  "finished_at": "2026-11-26T10:11:04+00:00",
+  "out_dir": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/qwen3_4b_exp009/27c3fa64",
+  "files": {
+    "metrics.json": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/qwen3_4b_exp009/27c3fa64/metrics.json",
+    "metrics.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/qwen3_4b_exp009/27c3fa64/metrics.csv",
+    "mispredictions.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/qwen3_4b_exp009/27c3fa64/mispredictions.csv",
+    "mispredictions_paper.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/qwen3_4b_exp009/27c3fa64/mispredictions_paper.csv",
+    "predictions.csv": "/content/drive/MyDrive/ABSA_2026_2027/experiments/realworld/qwen3_4b_exp009/27c3fa64/predictions.csv"
+  },
+  "metrics": {
+    "accuracy_macro": 90.0,
+    "accuracy_micro": 90.0,
+    "accuracy_cells": 420,
+    "detection_f1_macro": 0.924,
+    "detection_f1_micro": 0.926
+  }
+}

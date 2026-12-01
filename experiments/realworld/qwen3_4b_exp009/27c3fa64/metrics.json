@@ -1,0 +1,787 @@
+{
+  "model": "qwen3_4b_exp009",
+  "model_version": "qwen3-4b-instruct-2507/prompt-cot/exp009@7cf3331e",
+  "run_id": "27c3fa64",
+  "dataset": "shoppe_absa",
+  "data_path": "/content/drive/MyDrive/ABSA_2026_2027/data/raw/realworld/v0.1.0/shoppe_absa.csv",
+  "csv_sha256": "3248709c8b6e36ca28c66fbe10b9efb57761f70e79f3245d09671afe59996af0",
+  "aspects": [
+    "stayingpower",
+    "texture",
+    "smell",
+    "price",
+    "colour",
+    "shipping",
+    "packing"
+  ],
+  "task": {
+    "label_space": "binary",
+    "neutral_policy": "drop",
+    "not_mentioned": "separate"
+  },
+  "labels": {
+    "0": "not_mentioned",
+    "1": "positive",
+    "2": "negative"
+  },
+  "chunk": 1,
+  "include_probs": false,
+  "n_rows": 60,
+  "n_errors": 0,
+  "runtime_errors": [],
+  "config_dir": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009",
+  "config_layers": [
+    [
+      "model",
+      "configs/models/qwen3-4b-instruct-2507.yaml"
+    ],
+    [
+      "repo",
+      "configs/experiments/repo.yaml"
+    ],
+    [
+      "task",
+      "configs/experiments/task.yaml"
+    ],
+    [
+      "evaluation",
+      "configs/experiments/evaluation.yaml"
+    ],
+    [
+      "training",
+      "configs/experiments/training.yaml"
+    ],
+    [
+      "tracking",
+      "configs/experiments/tracking.yaml"
+    ],
+    [
+      "experiment",
+      "experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/config.yaml"
+    ]
+  ],
+  "config_sources": {
+    "approach": "model",
+    "checkpoint": "model",
+    "preprocess.max_length": "model",
+    "inference.dtype": "experiment",
+    "inference.quantization": "model",
+    "data.dataset": "experiment",
+    "data.version": "experiment"
+  },
+  "runtime_spec": {
+    "max_length": 2304,
+    "dtype": "float16",
+    "model_dir": "/content/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantization": "4bit",
+    "max_new_tokens": 400,
+    "prompt": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/../../../../configs/prompts/absa_cot_1shot_v1.txt",
+    "examples": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/../../../../configs/prompts/examples/absa_cot_1shot_v1.txt",
+    "system": "/content/SentimentX/experiments/qwen3-4b-instruct-2507/prompt-cot/exp009/../../../../configs/prompts/system/absa_cot.txt",
+    "local_files_only": true
+  },
+  "env": "colab",
+  "data_root": "/content/drive/MyDrive/ABSA_2026_2027/data",
+  "results_root": "/content/drive/MyDrive/ABSA_2026_2027/experiments",
+  "started_at": "2026-11-26T09:50:00+00:00",
+  "seconds": 1263.742,
+  "label_space": "binary",
+  "neutral_policy": "drop",
+  "not_mentioned": "separate",
+  "separate_not_mentioned": true,
+  "codes": [
+    0,
+    1,
+    2
+  ],
+  "dropped_neutral": 0,
+  "dropped_neutral_by_aspect": {
+    "stayingpower": 0,
+    "texture": 0,
+    "smell": 0,
+    "price": 0,
+    "colour": 0,
+    "shipping": 0,
+    "packing": 0
+  },
+  "n_reviews": 60,
+  "scores": {
+    "accuracy": {
+      "macro": 90.0,
+      "micro": 90.0,
+      "when_mentioned_macro": 88.1,
+      "when_mentioned_micro": 88.24,
+      "correct": 378,
+      "cells": 420,
+      "by_aspect": {
+        "stayingpower": 88.33,
+        "texture": 80.0,
+        "smell": 95.0,
+        "price": 86.67,
+        "colour": 93.33,
+        "shipping": 91.67,
+        "packing": 95.0
+      },
+      "when_mentioned_by_aspect": {
+        "stayingpower": 92.31,
+        "texture": 77.5,
+        "smell": 94.59,
+        "price": 78.38,
+        "colour": 93.18,
+        "shipping": 85.71,
+        "packing": 95.0
+      },
+      "cells_by_aspect": {
+        "stayingpower": 60,
+        "texture": 60,
+        "smell": 60,
+        "price": 60,
+        "colour": 60,
+        "shipping": 60,
+        "packing": 60
+      },
+      "correct_by_aspect": {
+        "stayingpower": 53,
+        "texture": 48,
+        "smell": 57,
+        "price": 52,
+        "colour": 56,
+        "shipping": 55,
+        "packing": 57
+      }
+    },
+    "aspect_detection": {
+      "macro": {
+        "accuracy": 90.714,
+        "precision": 0.963,
+        "recall": 0.891,
+        "f1": 0.924
+      },
+      "micro": {
+        "tp": 243,
+        "fp": 10,
+        "fn": 29,
+        "tn": 138,
+        "cells": 420,
+        "precision": 0.96,
+        "recall": 0.893,
+        "f1": 0.926,
+        "accuracy": 90.71
+      },
+      "support": {
+        "mentioned": 272,
+        "not_mentioned": 148
+      },
+      "by_aspect": {
+        "stayingpower": {
+          "accuracy": 88.33,
+          "precision": 0.9,
+          "recall": 0.923,
+          "f1": 0.911,
+          "tp": 36,
+          "fp": 4,
+          "fn": 3,
+          "tn": 17,
+          "cells": 60
+        },
+        "texture": {
+          "accuracy": 83.33,
+          "precision": 0.917,
+          "recall": 0.825,
+          "f1": 0.868,
+          "tp": 33,
+          "fp": 3,
+          "fn": 7,
+          "tn": 17,
+          "cells": 60
+        },
+        "smell": {
+          "accuracy": 95.0,
+          "precision": 0.972,
+          "recall": 0.946,
+          "f1": 0.959,
+          "tp": 35,
+          "fp": 1,
+          "fn": 2,
+          "tn": 22,
+          "cells": 60
+        },
+        "price": {
+          "accuracy": 86.67,
+          "precision": 1.0,
+          "recall": 0.784,
+          "f1": 0.879,
+          "tp": 29,
+          "fp": 0,
+          "fn": 8,
+          "tn": 23,
+          "cells": 60
+        },
+        "colour": {
+          "accuracy": 95.0,
+          "precision": 0.977,
+          "recall": 0.955,
+          "f1": 0.966,
+          "tp": 42,
+          "fp": 1,
+          "fn": 2,
+          "tn": 15,
+          "cells": 60
+        },
+        "shipping": {
+          "accuracy": 91.67,
+          "precision": 1.0,
+          "recall": 0.857,
+          "f1": 0.923,
+          "tp": 30,
+          "fp": 0,
+          "fn": 5,
+          "tn": 25,
+          "cells": 60
+        },
+        "packing": {
+          "accuracy": 95.0,
+          "precision": 0.974,
+          "recall": 0.95,
+          "f1": 0.962,
+          "tp": 38,
+          "fp": 1,
+          "fn": 2,
+          "tn": 19,
+          "cells": 60
+        }
+      }
+    },
+    "prf": {
+      "macro": {
+        "precision": 0.954,
+        "recall": 0.88,
+        "f1": 0.912
+      },
+      "micro": {
+        "precision": 0.949,
+        "recall": 0.882,
+        "f1": 0.914,
+        "support": 272
+      },
+      "sentiments": [
+        "positive",
+        "negative"
+      ],
+      "by_aspect": {
+        "stayingpower": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.895,
+            "f1": 0.944,
+            "support": 19
+          },
+          "negative": {
+            "precision": 0.826,
+            "recall": 0.95,
+            "f1": 0.884,
+            "support": 20
+          }
+        },
+        "texture": {
+          "positive": {
+            "precision": 0.941,
+            "recall": 0.8,
+            "f1": 0.865,
+            "support": 20
+          },
+          "negative": {
+            "precision": 0.789,
+            "recall": 0.75,
+            "f1": 0.769,
+            "support": 20
+          }
+        },
+        "smell": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.947,
+            "f1": 0.973,
+            "support": 19
+          },
+          "negative": {
+            "precision": 0.944,
+            "recall": 0.944,
+            "f1": 0.944,
+            "support": 18
+          }
+        },
+        "price": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.895,
+            "f1": 0.944,
+            "support": 19
+          },
+          "negative": {
+            "precision": 1.0,
+            "recall": 0.667,
+            "f1": 0.8,
+            "support": 18
+          }
+        },
+        "colour": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.955,
+            "f1": 0.977,
+            "support": 22
+          },
+          "negative": {
+            "precision": 0.909,
+            "recall": 0.909,
+            "f1": 0.909,
+            "support": 22
+          }
+        },
+        "shipping": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.944,
+            "f1": 0.971,
+            "support": 18
+          },
+          "negative": {
+            "precision": 1.0,
+            "recall": 0.765,
+            "f1": 0.867,
+            "support": 17
+          }
+        },
+        "packing": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.955,
+            "f1": 0.977,
+            "support": 22
+          },
+          "negative": {
+            "precision": 0.944,
+            "recall": 0.944,
+            "f1": 0.944,
+            "support": 18
+          }
+        }
+      }
+    },
+    "aggregate": {
+      "accuracy_macro": 90.0,
+      "accuracy_micro": 90.0,
+      "when_mentioned_macro": 88.1,
+      "detection": {
+        "macro": {
+          "precision": 0.963,
+          "recall": 0.891,
+          "f1": 0.924,
+          "accuracy": 90.714
+        },
+        "micro": {
+          "tp": 243,
+          "fp": 10,
+          "fn": 29,
+          "tn": 138,
+          "cells": 420,
+          "precision": 0.96,
+          "recall": 0.893,
+          "f1": 0.926,
+          "accuracy": 90.71
+        }
+      },
+      "sentiment": {
+        "macro": {
+          "precision": 0.954,
+          "recall": 0.88,
+          "f1": 0.912
+        },
+        "micro": {
+          "precision": 0.949,
+          "recall": 0.882,
+          "f1": 0.914,
+          "support": 272
+        }
+      },
+      "exact_match": {
+        "reviews": 60,
+        "correct": 28,
+        "percent": 46.67
+      },
+      "reviews": 60,
+      "aspects": 7,
+      "cells": 420
+    },
+    "confusion": {
+      "aspects": [
+        "stayingpower",
+        "texture",
+        "smell",
+        "price",
+        "colour",
+        "shipping",
+        "packing"
+      ],
+      "labels": [
+        "not_mentioned",
+        "positive",
+        "negative",
+        "không đọc được"
+      ],
+      "cells": 420,
+      "dropped_neutral": 0
+    }
+  },
+  "tables": {
+    "confusion": {
+      "by_aspect": {
+        "stayingpower": {
+          "positive": {
+            "positive": 17,
+            "not_mentioned": 2
+          },
+          "negative": {
+            "not_mentioned": 1,
+            "negative": 19
+          },
+          "not_mentioned": {
+            "not_mentioned": 17,
+            "negative": 4
+          }
+        },
+        "texture": {
+          "positive": {
+            "positive": 16,
+            "negative": 1,
+            "not_mentioned": 3
+          },
+          "not_mentioned": {
+            "not_mentioned": 17,
+            "negative": 3
+          },
+          "negative": {
+            "negative": 15,
+            "not_mentioned": 4,
+            "positive": 1
+          }
+        },
+        "smell": {
+          "positive": {
+            "positive": 18,
+            "not_mentioned": 1
+          },
+          "not_mentioned": {
+            "not_mentioned": 22,
+            "negative": 1
+          },
+          "negative": {
+            "negative": 17,
+            "not_mentioned": 1
+          }
+        },
+        "price": {
+          "positive": {
+            "positive": 17,
+            "not_mentioned": 2
+          },
+          "not_mentioned": {
+            "not_mentioned": 23
+          },
+          "negative": {
+            "not_mentioned": 6,
+            "negative": 12
+          }
+        },
+        "colour": {
+          "positive": {
+            "positive": 21,
+            "negative": 1
+          },
+          "negative": {
+            "negative": 20,
+            "not_mentioned": 2
+          },
+          "not_mentioned": {
+            "not_mentioned": 15,
+            "negative": 1
+          }
+        },
+        "shipping": {
+          "negative": {
+            "negative": 13,
+            "not_mentioned": 4
+          },
+          "not_mentioned": {
+            "not_mentioned": 25
+          },
+          "positive": {
+            "not_mentioned": 1,
+            "positive": 17
+          }
+        },
+        "packing": {
+          "not_mentioned": {
+            "not_mentioned": 19,
+            "negative": 1
+          },
+          "positive": {
+            "positive": 21,
+            "not_mentioned": 1
+          },
+          "negative": {
+            "negative": 17,
+            "not_mentioned": 1
+          }
+        }
+      }
+    }
+  },
+  "scores_order_paper": [
+    "accuracy",
+    "prf",
+    "aggregate"
+  ],
+  "scores_paper": {
+    "accuracy": {
+      "macro": 98.79,
+      "micro": 98.77,
+      "when_mentioned_macro": 98.79,
+      "when_mentioned_micro": 98.77,
+      "correct": 240,
+      "cells": 243,
+      "by_aspect": {
+        "stayingpower": 100.0,
+        "texture": 93.94,
+        "smell": 100.0,
+        "price": 100.0,
+        "colour": 97.62,
+        "shipping": 100.0,
+        "packing": 100.0
+      },
+      "when_mentioned_by_aspect": {
+        "stayingpower": 100.0,
+        "texture": 93.94,
+        "smell": 100.0,
+        "price": 100.0,
+        "colour": 97.62,
+        "shipping": 100.0,
+        "packing": 100.0
+      },
+      "cells_by_aspect": {
+        "stayingpower": 36,
+        "texture": 33,
+        "smell": 35,
+        "price": 29,
+        "colour": 42,
+        "shipping": 30,
+        "packing": 38
+      },
+      "correct_by_aspect": {
+        "stayingpower": 36,
+        "texture": 31,
+        "smell": 35,
+        "price": 29,
+        "colour": 41,
+        "shipping": 30,
+        "packing": 38
+      }
+    },
+    "prf": {
+      "macro": {
+        "precision": 0.988,
+        "recall": 0.988,
+        "f1": 0.988
+      },
+      "micro": {
+        "precision": 0.988,
+        "recall": 0.988,
+        "f1": 0.988,
+        "support": 243
+      },
+      "sentiments": [
+        "positive",
+        "negative"
+      ],
+      "by_aspect": {
+        "stayingpower": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 19
+          }
+        },
+        "texture": {
+          "positive": {
+            "precision": 0.941,
+            "recall": 0.941,
+            "f1": 0.941,
+            "support": 17
+          },
+          "negative": {
+            "precision": 0.938,
+            "recall": 0.938,
+            "f1": 0.938,
+            "support": 16
+          }
+        },
+        "smell": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          }
+        },
+        "price": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          }
+        },
+        "colour": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.955,
+            "f1": 0.977,
+            "support": 22
+          },
+          "negative": {
+            "precision": 0.952,
+            "recall": 1.0,
+            "f1": 0.976,
+            "support": 20
+          }
+        },
+        "shipping": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 13
+          }
+        },
+        "packing": {
+          "positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          }
+        }
+      }
+    },
+    "aggregate": {
+      "accuracy_macro": 98.79,
+      "accuracy_micro": 98.77,
+      "when_mentioned_macro": 98.79,
+      "detection": {
+        "macro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 100.0
+        },
+        "micro": {
+          "tp": 243,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "cells": 243,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 100.0
+        }
+      },
+      "sentiment": {
+        "macro": {
+          "precision": 0.988,
+          "recall": 0.988,
+          "f1": 0.988
+        },
+        "micro": {
+          "precision": 0.988,
+          "recall": 0.988,
+          "f1": 0.988,
+          "support": 243
+        }
+      },
+      "exact_match": {
+        "reviews": 60,
+        "correct": 58,
+        "percent": 96.67
+      },
+      "reviews": 60,
+      "aspects": 7,
+      "cells": 243
+    }
+  },
+  "tables_paper": {},
+  "paper": {
+    "variant": "paper",
+    "label_filter": [
+      "positive",
+      "negative"
+    ],
+    "codes": [
+      1,
+      2
+    ],
+    "cells": 243,
+    "dropped_not_two_sided": 177,
+    "dropped_not_two_sided_by_aspect": {
+      "stayingpower": 24,
+      "texture": 27,
+      "smell": 25,
+      "price": 31,
+      "colour": 18,
+      "shipping": 30,
+      "packing": 22
+    },
+    "dropped_unreadable": 0,
+    "dropped_unreadable_by_aspect": {
+      "stayingpower": 0,
+      "texture": 0,
+      "smell": 0,
+      "price": 0,
+      "colour": 0,
+      "shipping": 0,
+      "packing": 0
+    }
+  }
+}
